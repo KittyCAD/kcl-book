@@ -54,21 +54,21 @@ We can use tangential arcs to make a spiral too.
 height = 100
 startSketchOn(XZ)
   |> startProfile(at = [0, 0])
-  |> tangentialArc(angle = 180, radius = height)
-  |> tangentialArc(angle = 180, radius = height * 1.1)
-  |> tangentialArc(angle = 180, radius = height * 1.2)
-  |> tangentialArc(angle = 180, radius = height * 1.3)
-  |> tangentialArc(angle = 180, radius = height * 1.4)
-  |> tangentialArc(angle = 180, radius = height * 1.5)
-  |> tangentialArc(angle = 180, radius = height * 1.6)
-  |> tangentialArc(angle = 180, radius = height * 1.7)
+  |> tangentialArc(angle = 180deg, radius = height)
+  |> tangentialArc(angle = 180deg, radius = height * 1.1)
+  |> tangentialArc(angle = 180deg, radius = height * 1.2)
+  |> tangentialArc(angle = 180deg, radius = height * 1.3)
+  |> tangentialArc(angle = 180deg, radius = height * 1.4)
+  |> tangentialArc(angle = 180deg, radius = height * 1.5)
+  |> tangentialArc(angle = 180deg, radius = height * 1.6)
+  |> tangentialArc(angle = 180deg, radius = height * 1.7)
 ```
 
 It should look like this:
 
 ![A spiral made from many tangential arcs](images/static/spiral.png)
 
-This works because each tangentialArc is drawing half a circle, away from the previous arc, and the circle is getting slightly larger each time. The `180` is a counterclockwise angle, so each time we draw a new arc, it bends around the circle counterclockwise.
+This works because each tangentialArc is drawing half a circle, away from the previous arc, and the circle is getting slightly larger each time. The `180deg` is a counterclockwise angle, so each time we draw a new arc, it bends around the circle counterclockwise.
 
 ## Circles
 
