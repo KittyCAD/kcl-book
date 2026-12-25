@@ -55,7 +55,7 @@ Let's use functions to build a parametric pipe flange. We can start with a speci
 Here's a specific model. It's got 8 unthreaded holes, each with a radius of 4, and the overall model has a radius of 60. It's 10mm thick.
 
 ```kcl=specific_flange
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // Sketch a big circle.
 bigCircleSketch = sketch(on = XZ) {
@@ -94,7 +94,7 @@ baseWithHoles = subtract(base, tools = pegs)
 Its specific measurements, like number of holes, radius, thickness etc were chosen somewhat arbitrarily. What if we want to make another pipe flange in the future, with different measurements? We can turn this specific flange model into a parametric design by making it into a function. We'll define a function `flange` which takes in several parameters. Let's see:
 
 ```kcl=parametric_flange
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // Define a parametric flange
 fn flange(numHoles, holeRadius, baseRadius, thickness, holeEdgeGap) {
@@ -176,7 +176,7 @@ Functions can also be used to avoid writing the same code over and over again, i
 If we wanted to make 3 cubes, we shouldn't copy and paste this code 3 times. That would be annoying to read. We could use the `clone()` function to copy the cube, and then use transform functions like `translate()` or `appearance()` to tweak the cube. But we could also make a reusable `cube` helper function, like this.
 
 ```kcl=two_cubes_purple_blue
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 /// Helper function to make a 3D cube with the given length and position along X.
 fn cube(sideLen, offset) {

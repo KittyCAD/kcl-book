@@ -92,6 +92,8 @@ This defines a nice pill shape. We could fix its position in 3D space by adding 
 And lastly, let's look at the humble circle.
 
 ```kcl=basic_circle
+@settings(kclVersion = 3.0)
+
 myCircleSketch = sketch(on = XZ) {
   circle1 = circle(start = [var 0mm, var 4mm], center = [var 0mm, var 0mm])
 }

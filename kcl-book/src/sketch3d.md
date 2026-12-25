@@ -10,6 +10,8 @@ Previous chapters covered designing 2D shapes. Now it's time to design 3D shapes
 Extruding takes a 2D shape and "pulls" it out of the plane, stretching it outwards into a third dimension. Let's start with the constrained pill shape we built in the previous chapter:
 
 ```kcl
+@settings(kclVersion = 3.0)
+
 pill = sketch(on = XZ) {
   line1 = line(start = [var -4.18mm, var 5.88mm], end = [var 1.34mm, var 5.85mm])
   line2 = line(start = [var 1.32mm, var 4.12mm], end = [var -4.19mm, var 4.15mm])
@@ -33,6 +35,8 @@ It should look like this:
 Now we're going to extrude it up into the third axis, making a 3D solid.
 
 ```kcl=pill_3d
+@settings(kclVersion = 3.0)
+
 pill = sketch(on = XZ) {
   line1 = line(start = [var -4.18mm, var 5.88mm], end = [var 1.34mm, var 5.85mm])
   line2 = line(start = [var 1.32mm, var 4.12mm], end = [var -4.19mm, var 4.15mm])
@@ -102,6 +106,8 @@ Once you have a region of 2D space, you can turn that 2D space into 3D. We use t
 An extrude takes some 2D region and drags it up in a straight line along the normal axis. A _sweep_ is like an extrude, but the shape isn't just moved along a straight line: it could be moved along any path. Let's reuse our previous pill-shape example, but this time we'll sweep it instead of extruding it. First, we have to define a path that the sweep will take. Let's add one:
 
 ```kcl=path_for_sweep
+@settings(kclVersion = 3.0)
+
 pillSketch = sketch(on = YZ) {
   line1 = line(start = [var -4.18mm, var 5.88mm], end = [var 1.34mm, var 5.85mm])
   line2 = line(start = [var 1.32mm, var 4.12mm], end = [var -4.19mm, var 4.15mm])
@@ -135,6 +141,8 @@ Our variable `pathSketch` has two lines (one straight line, one arc). Note that 
 Now we'll add the [`sweep`] call, like `sweep(pillRegion, path = [pathSketch.line1, pathSketch.arc1])`, which will drag our 2D pill sketch along the path we defined. We'll add it to the bottom of our code:
 
 ```kcl=path_for_sweep_complete
+@settings(kclVersion = 3.0)
+
 // This is the same in the previous example program:
 pillSketch = sketch(on = YZ) {
   line1 = line(start = [var -4.18mm, var 5.88mm], end = [var 1.34mm, var 5.85mm])
@@ -188,6 +196,8 @@ If your sweep looks strange, try playing around with these options, or read the 
 Revolves are another common way to make a 3D shape. Let's start with a 2D shape, like a basic circle.
 
 ```kcl=circle
+@settings(kclVersion = 3.0)
+
 circleSketch = sketch(on = XZ) {
   // Sketch a circle whose center is [20, 0].
   circle1 = circle(start = [var 0mm, var 1mm], center = [var 0mm, var 0mm])
@@ -209,6 +219,8 @@ Note that we placed the circle at `[20, 0]`, i.e. 20 units away from the global 
 The [`revolve`] function takes a shape and revolves it, by dragging it around an axis. Let's revolve our circle around the Y axis (which is perpendicular to XZ, the plane we're sketching on), to make a ring shape. Because the circle being revolved is 20 units away from the global origin, the ring produced by the revolve should have a radius of 20.
 
 ```kcl=donut
+@settings(kclVersion = 3.0)
+
 circleSketch = sketch(on = XZ) {
   // Sketch a circle whose center is [20, 0].
   circle1 = circle(start = [var 0mm, var 1mm], center = [var 0mm, var 0mm])
@@ -236,6 +248,8 @@ Beautiful. If we'd placed the original circle closer to the origin, the ring wou
 [`revolve`] has an optional argument called `angle`. In the above example, we didn't provide it, so it defaulted to 360 degrees. But we can set it to 240 degrees, and get two thirds of a donut:
 
 ```kcl=donut240
+@settings(kclVersion = 3.0)
+
 // This part is the same as the previous example:
 circleSketch = sketch(on = XZ) {
   circle1 = circle(start = [var 0mm, var 1mm], center = [var 0mm, var 0mm])
@@ -259,6 +273,8 @@ revolve001 = revolve(region001, angle = 240deg, axis = Y)
 You can make a sphere by revolving a semicircle its full 360 degrees. First, let's make a semicircle:
 
 ```kcl=semicircle
+@settings(kclVersion = 3.0)
+
 semiCircleSketch = sketch(on = XZ) {
   arc1 = arc(start = [var 1.81mm, var -2.03mm], end = [var -1.91mm, var 1.94mm], center = [var 0mm, var 0mm])
   coincident([arc1.center, ORIGIN])
@@ -280,6 +296,8 @@ semiCircleSketch = sketch(on = XZ) {
 Then we can revolve that semicircle 360 degrees to make a sphere:
 
 ```kcl=sphere
+@settings(kclVersion = 3.0)
+
 semiCircleSketch = sketch(on = XZ) {
   arc1 = arc(start = [var 1.81mm, var -2.03mm], end = [var -1.91mm, var 1.94mm], center = [var 0mm, var 0mm])
   coincident([arc1.center, ORIGIN])
@@ -308,6 +326,8 @@ Note that here, we omitted the `angle` argument from the `revolve` call because 
 All previous methods -- extrudes, sweeps, revolves -- took a single 2D shape and made a single 3D solid. Lofts are a little different -- they take _multiple_ 2D shapes and join them to make a single 3D shape. A [`loft`] interpolates between various sketches, creating a volume that smoothly blends from one shape into another. Let's see an example:
 
 ```kcl=loft_basic
+@settings(kclVersion = 3.0)
+
 // Sketch a square
 square = sketch(on = XY) {
   line1 = line(start = [var 0mm, var -2mm], end = [var 2mm, var -2mm])
@@ -349,6 +369,8 @@ loft([squareRegion, circleRegion])
 Note that we used the [`offsetPlane`] function to start the circle sketch above the XY plane. We'll cover offsetPlane more in the chapter on [planes]. The [`loft`] function has a few other advanced options you can set. One of these is `vDegree`, which affects how smoothly KCL interpolates between the shapes. Take a look at these two examples, which are identical except for vDegree. This example uses `vDegree = 1`:
 
 ```kcl=loft_vd1
+@settings(kclVersion = 3.0)
+
 // Sketch a square
 square = sketch(on = XY) {
   line1 = line(start = [var 0mm, var -2mm], end = [var 2mm, var -2mm])
@@ -413,6 +435,8 @@ The following loft is identical, but we set `vDegree = 2`. That's actually the d
 <details><summary>Click here for the same KCL code, but using vDegree = 2</summary>
 
 ```kcl=loft_vd2
+@settings(kclVersion = 3.0)
+
 // Sketch a square
 square = sketch(on = XY) {
   line1 = line(start = [var 0mm, var -2mm], end = [var 2mm, var -2mm])

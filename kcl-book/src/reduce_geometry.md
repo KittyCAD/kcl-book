@@ -14,6 +14,8 @@ For example: how would you write a KCL function that produces an n-sided polygon
 Can we use `reduce` to make a `square` function, first? Once we've done that, we can make a parametric `sketchPolygon` function that works like `square` when the number of sides is 4, but can just as easily produce hexagons, octagons, triangles, etc.
 
 ```kcl=reduce_square
+@settings(kclVersion = 3.0)
+
 fn square(sideLength) {
   emptySketch = startSketchOn(XY)
     |> startProfile(at = [0, 0])
@@ -66,6 +68,8 @@ And lastly, our `reduce` call will need to take an array of numbers from 1 to `n
 Let's put all that together:
 
 ```kcl=reduce_polygon
+@settings(kclVersion = 3.0)
+
 fn sketchPolygon(@numLines, sideLength) {
   initial = startSketchOn(XY)
     |> startProfile(at = [0, 0])
@@ -89,6 +93,8 @@ Reduce can be a very powerful tool for repeating paths in a sketch. We hope to s
 Let's look at another way to use reduce. Say you're modeling a comb, with a parametric number of teeth. We can use `reduce` to solve this again:
 
 ```kcl=reduce_comb
+@settings(kclVersion = 3.0)
+
 fn comb(teeth, sideLength) {
   toothAngle = 80
   handleHeight = 4

@@ -8,7 +8,7 @@ When you manufacture a part, you often want to smooth off its sharp edges, so th
 Let's say we're modeling a cube, like this:
 
 ```kcl=cube_no_fillets
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // Sketch a square
 width = 1
@@ -31,7 +31,7 @@ It produces a cube like this:
 What if we want to fillet one of its sides? Let's start simple and refer to one of the four bottom edges. We'll use an edge reference from the [previous chapter](edge_references.html). We'll tag the start cap of the cube, even though it's not really necessary here, because it's helpful to get into the habit for when you're working with more complex models.
 
 ```kcl=cube_one_fillet
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // Sketch a square
 width = 1
@@ -65,7 +65,7 @@ That program should produce a cube with one filleted edge, like this:
 Nice! We could fillet all four bottom edges if we wanted to, by just passing more edge references in the array of `edges`:
 
 ```kcl=cube_four_fillets
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // Sketch a square
 width = 1
@@ -231,7 +231,7 @@ Usually, if you want to fillet one of the edges in a shape with tangential edges
 A [`chamfer`] is just like a fillet, except that fillets smooth away an edge to make it round, while chamfers just make a single cut across an edge. Here's an example of the difference. Compare this chamfered cube with the filleted cubes above:
 
 ```kcl=chamfered_cube
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // Same as previous examples
 width = 1
@@ -275,7 +275,7 @@ chamfer(mySolid, length = 1, tag = $myFace)
 That tags the face, so we can refer to it later as `myFace`. Then we can sketch on it, like [previously discussed in the Sketch On Face chapter](sketch_on_face.html).
 
 ```kcl=sketch_on_chamfered_cube
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // Same as previous examples
 width = 1
@@ -323,7 +323,7 @@ Let's say you've got a solid triangle, like this:
 
 ```kcl
 // Make a triangle
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 sketch001 = sketch(on = YZ) {
   line1 = line(start = [var 5.29mm, var -4.11mm], end = [var -4.31mm, var -4.11mm])
@@ -349,7 +349,7 @@ However, tags give us a simple way to refer to each line, and then query them fo
 
 ```kcl
 // Make a triangle
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 sketch001 = sketch(on = YZ) {
   line1 = line(start = [var 5.29mm, var -4.11mm], end = [var -4.31mm, var -4.11mm])

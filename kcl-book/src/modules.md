@@ -11,7 +11,7 @@ So far, all our KCL examples have been a single file -- `main.kcl`. That's the d
 Say we have a KCL file like this, which defines a cube function, a sphere function, and then models several cubes and spheres.
 
 ```kcl=cubes_and_spheres
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 fn cube() {
   sideLen = 10

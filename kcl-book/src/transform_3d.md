@@ -8,7 +8,7 @@ We've covered many different ways to create 3D solids from 2D sketches, but what
 So far, all our models have used the standard shiny grey metal appearance. But you can customize this! Let's change the texture. We'll make two cubes: one cyan, one shiny metallic green.
 
 ```kcl=cube_textures
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // Sketch 2 squares.
 sketch001 = sketch(on = XY) {
@@ -79,7 +79,7 @@ We can transform solids, keeping them _basically_ the same -- the same number of
 Firstly, we can [`translate`] them (shifting them around in their coordinate system). To demonstrate this, we'll use the [`clone`] function to create a second copy of a cube, then use [`translate`] to move it left, then [`appearance`] to give it a different color:
 
 ```kcl=translate_cubes
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // Sketch a square
 sketch001 = sketch(on = XY) {
@@ -121,7 +121,7 @@ The [`translate`] call takes three arguments, `x`, `y` and `z`. Each of them is 
 Next, we can [`scale`] them, making them bigger or smaller.
 
 ```kcl=scaled_cubes
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // Sketch a square
 sketch001 = sketch(on = XY) {
@@ -170,7 +170,7 @@ Lastly, we can rotate them. The [`rotate`] call is similar to translate and rota
 Let's see an example:
 
 ```kcl=rotated_cubes
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // Sketch a square
 sketch001 = sketch(on = XY) {
@@ -220,7 +220,7 @@ Note that these rotations are all around their own center (not the center of the
 Roll, pitch and yaw are one valid way to represent a rotation, but there are other ways too. You could also choose an axis, and rotate around that axis. For example, let's put 4 cubes at the same point, and then rotate them each a little bit around the axis.
 
 ```kcl=rotated_cubes_axis
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // Sketch a square
 sketch001 = sketch(on = XY) {

@@ -19,7 +19,7 @@ The [`map`] function takes an input array as its first argument, then a function
 You can use `map` to create geometry too! For example, let's make 3 cubes, next to each other.
 
 ```kcl=three_map_cubes
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 fn cube(@offset) {
   sideLen = 10
@@ -67,7 +67,7 @@ myObject = {
 This object has two fields, `offset` and `color`. You could access them by calling `myObject.offset` and `myObject.color`. Let's see how we can use this with `map`:
 
 ```kcl=three_map_cubes_color
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 fn cube(@params) {
   offset = params.x

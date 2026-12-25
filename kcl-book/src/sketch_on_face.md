@@ -11,7 +11,7 @@ To do this, we'll learn how to refer to faces of a solid. This is a core skill i
 Let's start with a simple example: referencing the side face of a solid. First, we'll sketch and extrude a triangle.
 
 ```kcl=triangle_for_sketching
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // Make a triangle
 sketch001 = sketch(on = YZ) {
@@ -51,7 +51,7 @@ In all the previous example sketches, we've sketched on a _plane_ (like XY or YZ
 
 
 ```kcl=triangle_with_cylinder_sketched
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // Make a triangle
 sketch001 = sketch(on = YZ) {
@@ -99,7 +99,7 @@ Great! We extruded a solid (the triangle), and could sketch on one of its faces,
 There's a simple solution to sketching on the top face. KCL has some built-in identifiers for the top and bottom face, [`END`] and [`START`]. We prefer the terms "start" and "end" to "top" and "bottom" because the latter depend on your camera angle, so they can be ambiguous. "Start" always refers to the original face from your 2D sketch. "End" always refers to the new face created at the end of the extrusion. Let's use them!
 
 ```kcl=triangle_top_and_bottom_sketches
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // Same as previous example
 sketch001 = sketch(on = YZ) {
@@ -157,7 +157,7 @@ You can think of a tag declaration (like `$myBoxStart`) as a special variable be
 Here's a full example. This KCL produces the exact same solid as the previous examples, but we're using `tagEnd = $frontOfTriangle` and then later sketching on `face = frontOfTriangle`, which can be clearer than just using `END` everywhere in a complex model.
 
 ```kcl=custom_tag_extrude
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // Same as previous example
 sketch001 = sketch(on = YZ) {
