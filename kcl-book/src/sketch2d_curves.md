@@ -75,6 +75,8 @@ This works because each tangentialArc is drawing half a circle, away from the pr
 And lastly, let's look at the humble circle.
 
 ```kcl=basic_circle
+@settings(kclVersion = 3.0)
+
 startSketchOn(XZ)
   |> circle(center = [0, 0], radius = 10)
 ```

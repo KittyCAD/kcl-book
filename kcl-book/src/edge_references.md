@@ -28,7 +28,7 @@ The examples below move from the common case to situations where an edge selecti
 Start with the simplest case: on an extruded rectangle, two side faces are enough to identify an edge. The sketch-segment names provide tags for the four walls, while `tagStart` and `tagEnd` create tags for the two caps.
 
 ```kcl=edge_reference_side_faces
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 square = sketch(on = XY) {
   bottom = line(start = [0, 0], end = [20, 0])
@@ -67,7 +67,7 @@ The selection to focus on is `edges = [{ sideFaces = [squareRegion.tags.bottom, 
 A modeling operation can split an edge into several edges. The longer setup in this example creates that situation: two resulting edges have the same `sideFaces`. To select only one of them, the reference also supplies an `endFaces` entry. An end face touches the end of an edge rather than running alongside it.
 
 ```kcl=edge_reference_one_end_face
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 sketch001 = sketch(on = XZ) {
   line1 = line(start = [0.8, 0.57], end = [4.38, 0.43])
@@ -111,7 +111,7 @@ The selection to focus on is the object containing the two `sideFaces` plus `end
 An edge reference does not always have to resolve to one edge. Some operations deliberately accept multiple matches. The next example uses the same geometry but omits `endFaces`; the `sideFaces` pair therefore selects both matching edges, and one `fillet` call fillets both of them:
 
 ```kcl=edge_reference_multiple_matches
-@settings(defaultLengthUnit = mm, kclVersion = 2.0, experimentalFeatures = allow)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0, experimentalFeatures = allow)
 
 sketch001 = sketch(on = XZ) {
   line1 = line(start = [0.8, 0.57], end = [4.38, 0.43])
@@ -149,7 +149,7 @@ hide(sketch002)
 One end face is not always enough to resolve a single edge. The setup in the following example creates three edges with the same two side faces. Each circular cutter creates an end face that touches two of those edges, so the reference needs both end faces to select only the middle edge.
 
 ```kcl=edge_reference_two_end_faces
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 circleSketch = sketch(on = -XZ) {
   circle1 = circle(start = [5.65, 5.03], center = [3.75, 3.53])
@@ -211,7 +211,7 @@ The selection to focus on combines `sideFaces` with two entries in `endFaces`. T
 In rare topologies, multiple edges can share every useful side and end face. The setup below creates two such matches. Because face information cannot distinguish them, the reference uses the zero-based `index` field to select one of the matching edges.
 
 ```kcl=edge_reference_index
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 circleSketch = sketch(on = -XZ) {
   circle1 = circle(start = [5.65, 5.03], center = [3.75, 3.53])
@@ -267,7 +267,7 @@ The selection to focus on uses the shared `sideFaces` and adds `index = 1`, sele
 A surface body does not enclose a volume, so a boundary edge may have only one side face and no useful end faces. In this example all of the boundary edges belong to the same surface face, so the reference uses that one `sideFaces` entry and `index` to select a particular boundary edge:
 
 ```kcl=surface_edge_reference
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 surfaceSketch = sketch(on = XY) {
   source = line(start = [0, 0], end = [20, 0])

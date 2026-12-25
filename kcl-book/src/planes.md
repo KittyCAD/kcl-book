@@ -9,6 +9,8 @@ A plane is a 2D surface that exists in 3D space. KCL has its own [plane type], w
 You can use the [`offsetPlane`] function to copy any other plane, but moved some direction up or down the third axis. For example, let's draw a small circle on XY, a medium circle on a plane 10 units above it, and a big circle 20 units above it.
 
 ```kcl=three_offset_planes
+@settings(kclVersion = 3.0)
+
 r = 10
 sketch001 = sketch(on = XY) {
   circle1 = circle(start = [var -0.52mm, var 0.56mm], center = [var 0mm, var 0mm])
@@ -71,7 +73,7 @@ The plane's Z axis is the cross product of its X and Y axes. It's uniquely deter
 Now let's use this custom plane in a sketch. We'll build two identical cylinders, but one is on the standard XY plane, and one is on the custom plane we defined above.
 
 ```kcl=custom_plane
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 customPlane = {
   origin = { x = 0, y = 6, z = 0 },
@@ -127,7 +129,7 @@ There's one last method to create a plane: via the [`planeOf`] function. You can
 
 ```kcl
 // Make a square
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 sketch001 = sketch(on = XY) {
   line1 = line(start = [var -1.53mm, var -1.41mm], end = [var 1.99mm, var -1.41mm])

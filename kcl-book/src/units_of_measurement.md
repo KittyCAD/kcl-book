@@ -40,6 +40,8 @@ KCL tracks the units that each distance uses. This can help you accurately trans
 For example, you can put a unit like `2cm` or `2mm` as the length of a line. Here's three different lines of length 20 centimeters, inches and millimeters.
 
 ```kcl=lines_units
+@settings(kclVersion = 3.0)
+
 sketch001 = sketch(on = XY) {
   line1 = line(start = [var -13.35mm, var 10.75mm], end = [var 10.94mm, var 10.42mm])
   line2 = line(start = [var -18.82mm, var 17.12mm], end = [var 25.39mm, var 11.53mm])

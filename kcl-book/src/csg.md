@@ -14,7 +14,7 @@ We can perform similar operations on 3D solids in KCL. They're sometimes called 
 Let's see how these operations work. Here's two cubes.
 
 ```kcl=two_cubes
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // Sketch a square
 sketch001 = sketch(on = XY) {
@@ -51,7 +51,7 @@ cubeBlue = clone(cubeGreen)
 That's what it looks like _before_ we apply any CSG operations. Now let's see what happens when we use KCL's [`union`], [`intersect`] and [`subtract`] functions on these. Firstly, let's do a union. This should create a new solid which combines both input solids. 
 
 ```kcl=two_cubes_union
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // This part is unchanged from previous examples.
 sketch001 = sketch(on = XY) {
@@ -94,7 +94,7 @@ Let's try an intersection. This combines both cubes, but leaves only the volume 
 
 
 ```kcl=two_cubes_intersection
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // This part is unchanged from previous examples.
 sketch001 = sketch(on = XY) {
@@ -134,7 +134,7 @@ This keeps only the small cube shape from where the previous two intersected. Th
 Lastly, let's try a [`subtract`] call:
 
 ```kcl=two_cubes_subtraction
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // This part is unchanged from previous examples.
 sketch001 = sketch(on = XY) {
@@ -172,7 +172,7 @@ Note that the syntax for [`subtract`] is a little different. The first argument 
 Let's try a subtraction with multiple tools:
 
 ```kcl=two_cubes_subtraction_multi_tool
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // This part is unchanged from previous examples.
 sketch001 = sketch(on = XY) {
@@ -213,7 +213,7 @@ both = subtract(cubeGreen, tools = [cubeBlue, cubeBlue2])
 And one with multiple targets. We'll make two green cubes (our target), and a blue cube (our tool). Then we'll subtract the blue cube from both green cubes:
 
 ```kcl=two_cubes_sub_multi_target
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // Sketch a square
 sketch001 = sketch(on = XY) {
@@ -259,7 +259,7 @@ both = subtract([cubeGreen, cubeGreen2], tools = [cubeBlue])
 Lastly, we can do a subtraction with multiple tools, and multiple targets. We'll make two green cubes (targets) and two blue (the tools):
 
 ```kcl=subtract_multi_multi
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // Sketch a square
 sketch001 = sketch(on = XY) {

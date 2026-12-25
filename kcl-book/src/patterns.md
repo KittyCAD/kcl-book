@@ -8,7 +8,7 @@ Real-world objects often have repeated parts. Consider a LEGO brick, which has a
 Let's start simple. We can use patterns to replicate our geometry, copying it into our scene several times. Let's take this simple cylinder, and copy it 4 times.
 
 ```kcl=linear_pattern
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // Sketch a circle
 circleSketch = sketch(on = XY) {
@@ -39,7 +39,7 @@ In our above example, it places 3 extra instances (for a total of 4) along the X
 You can also use patterns to replicate something and lay them out in an arc around a point. We'll use the [`patternCircular3d`] function. Here's an example where we put 12 cubes in a circle:
 
 ```kcl=circular_cubes_false
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // Sketch a square, just like normal.
 sketch001 = sketch(on = XZ) {
@@ -86,7 +86,7 @@ Here, the center of the pattern is `[0, 0, 0]`. We drew the first cube at the no
 Notice that we used `rotateDuplicates = false`. If we set it to `true`, each duplicate object is also rotated as it is copied around the circle, so that they're all facing the center. Like this:
 
 ```kcl=circular_cubes_true
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // Sketch a square.
 sketch001 = sketch(on = XZ) {
@@ -128,7 +128,7 @@ translate(cube, z = 30)
 The `arcDegrees` argument is optional, and defaults to 360 degrees. We can set it to `240deg` to only pattern around two thirds of the circle instead:
 
 ```kcl=circular_cubes_partway
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // Sketch a square.
 sketch001 = sketch(on = XZ) {
@@ -170,7 +170,7 @@ translate(cube, z = 30)
 You can use patterns and sketch on face together, patterning an extrusion upon some base.
 
 ```kcl=pattern_sof
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 // Sketch a big circle.
 bigCircleSketch = sketch(on = XZ) {
@@ -215,7 +215,7 @@ Circular and linear patterns cover a lot of really common use-cases for mechanic
 When might you need a pattern transform? Here's one use: to do a 2D pattern, like tiling a grid. Let's use a pattern transform to make a 5 by 5 grid.
 
 ```kcl=xform_grid
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 numColumns = 5    // how many columns in our grid
 width = 10        // side length of each square
@@ -280,7 +280,7 @@ The final result speaks for itself:
 We can transform each replica in other ways, too. For example, we can skip a replica altogether! Let's make a chessboard pattern, where we skip every second tile. 
 
 ```kcl=xform_chessboard
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 numColumns = 5    // how many columns in our grid
 width = 10        // side length of each square
@@ -331,7 +331,7 @@ In this example, we use a very similar transform function. The only difference i
 Here's another example, with some different transform properties being set.
 
 ```kcl=cube_spiral
-@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 width = 10        // side length of each square
 
@@ -393,7 +393,7 @@ Pattern transforms are a very powerful tool. They're definitely one of the most 
 So far all of the patterns we've used have replicated 3D solids. But you can use patterns to replicate 2D sketches too. The [`patternLinear2d`], [`patternCircular2d`] and [`patternTransform2d`] functions work like their 3D variants, except they take 2D axes and 2D points. Here's a simple example:
 
 ```kcl=pattern2d
-@settings(defaultLengthUnit = mm, kclVersion = 1.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 manyCircles = startSketchOn(XZ)
   |> circle(radius = 4, center = [50, 0])
@@ -414,7 +414,7 @@ holes into a 2D sketch. The following example is retained for maintaining those
 models, not as guidance for new KCL 2 code.
 
 ```kcl=subtract2d_patterns
-@settings(defaultLengthUnit = mm, kclVersion = 1.0)
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 manyCircles = startSketchOn(XZ)
   |> circle(radius = 4, center = [50, 0])
